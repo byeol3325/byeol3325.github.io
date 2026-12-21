@@ -32,6 +32,17 @@ export const introduction = {
 export const projects = [
     {
         type: 'research',
+        title: 'EviSplat: Evidence-Preserving Language Fields for 3D Gaussian Splatting',
+        company: 'DGIST (ICLR 2027)',
+        date: 'Jul 2026 - Sep 2026',
+        goal: 'Proposed an open-vocabulary 3D segmentation method that preserves individual multi-view observations until query time, built on three key components: instance observation banks, a Gaussian evidence field, and query-guided evidence aggregation.',
+        role: 'Co-first Author',
+        achievement: 'Improved the LaGa baseline from 63.6 to 70.7 mIoU on LERF-OVS, with the highest mean mIoU among the compared methods on LERF-OVS and 3D-OVS. Paper accepted to ICLR 2027.',
+        blogUrl: '/projects/EviSplat/',
+        code: 'https://github.com/byeol3325/EviSplat',
+    },
+    {
+        type: 'research',
         title: 'CVA: Context-aware Video-text Alignment for Video Temporal Grounding',
         company: 'DGIST (CVPR 2026)',
         date: 'Sep 2025 - Dec 2025',
