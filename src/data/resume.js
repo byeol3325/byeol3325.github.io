@@ -149,6 +149,14 @@ export const projects = [
 // You can add your paper data here.
 export const papers = [
     {
+        title: 'EviSplat: Evidence-Preserving Language Fields for 3D Gaussian Splatting',
+        authors: 'Sungho Moon*, Kota Shimomura*, Junwoo Park, Wonhyeok Choi, Seunghun Lee, Takayoshi Yamashita, Sunghoon Im',
+        journal: 'ICLR 2027',
+        description: 'Proposed an open-vocabulary 3D segmentation method that preserves individual multi-view observation features and per-Gaussian evidence until query time, and aggregates them according to the query. Improves the LaGa baseline from 63.6 to 70.7 mIoU on LERF-OVS.',
+        url: 'https://arxiv.org/abs/2609.34853',
+        github: 'https://github.com/byeol3325/EviSplat',
+    },
+    {
         title: 'Object-Centric LiDAR-to-Radar Distillation for 3D Object Detection',
         authors: 'Sungho Moon*, Jaeyeul Kim*, Wonhyeok Choi, Jihun Park, Ukcheol Shin†, Sunghoon Im†',
         journal: 'IEEE Signal Processing Letters (SPL)',
