@@ -170,6 +170,43 @@
     footer.footer {
       padding: 2rem 1.5rem;
     }
+    .teaser-video {
+      width: 100%;
+      border-radius: 4px;
+      display: block;
+      background: #111;
+    }
+
+    #evx .evx-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 0.6rem; }
+    #evx .evx-row-label { font-size: 0.8rem; font-weight: 600; color: #777; text-transform: uppercase; letter-spacing: 0.04em; width: 92px; flex: none; }
+    #evx .evx-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+    #evx .evx-chip { border: 1px solid #d5d5d5; background: #fff; color: #333; border-radius: 999px; padding: 3px 11px; font-size: 0.85rem; cursor: pointer; transition: background .15s, border-color .15s; }
+    #evx .evx-chip:hover { border-color: #e08a00; }
+    #evx .evx-chip.is-active { background: #e08a00; border-color: #e08a00; color: #fff; }
+    #evx .evx-example { border-style: dashed; }
+    #evx .evx-panel { border: 1px solid #e5e5e5; border-radius: 8px; padding: 1rem; margin-top: 0.8rem; background: #fafafa; }
+    #evx .evx-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 0.6rem; }
+    #evx .evx-inst { font-weight: 700; font-size: 1.05rem; }
+    #evx .evx-inst-note { color: #777; font-size: 0.85rem; margin-left: 8px; }
+    #evx .evx-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 1.2fr) 48px; gap: 10px; align-items: center; font-size: 0.85rem; margin: 3px 0; }
+    #evx .evx-bar-track { height: 10px; background: #e7e7e7; border-radius: 5px; overflow: hidden; }
+    #evx .evx-bar-fill { display: block; height: 100%; border-radius: 5px; transition: width .35s ease; }
+    #evx .is-ours .evx-bar-fill { background: #e08a00; }
+    #evx .is-avg .evx-bar-fill { background: #8a8a8a; }
+    #evx .evx-bar-val { font-variant-numeric: tabular-nums; text-align: right; }
+    #evx .evx-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; margin-top: 0.8rem; }
+    #evx .evx-tile { position: relative; border-radius: 5px; overflow: hidden; border: 2px solid transparent; opacity: 0.38; transition: transform .45s ease, opacity .3s, border-color .3s; }
+    #evx .evx-tile.is-used { opacity: 1; border-color: #e08a00; }
+    #evx .evx-tile img { display: block; width: 100%; aspect-ratio: 1; }
+    #evx .evx-score { position: absolute; left: 3px; top: 3px; background: rgba(0,0,0,.65); color: #fff; font-size: 0.7rem; padding: 0 4px; border-radius: 3px; font-variant-numeric: tabular-nums; }
+    #evx .evx-legend { font-size: 0.8rem; color: #777; margin-top: 0.5rem; }
+    #evx .evx-legend b { color: #e08a00; }
+    @media (max-width: 600px) {
+      #evx .evx-row-label { width: 100%; }
+      #evx .evx-bar { grid-template-columns: minmax(0, 1fr) 48px; }
+      #evx .evx-bar-label { grid-column: 1 / -1; }
+      #evx .evx-gallery { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }
+    }
   </style>
 </head>
 
@@ -288,6 +325,14 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
         <div class="column is-nine-tenths">
+          <video class="teaser-video" autoplay muted loop playsinline preload="metadata"
+            poster="./videos/teaser_poster.jpg" aria-label="EviSplat query masks rendered along the capture trajectories of the four LERF-OVS scenes.">
+            <source src="./videos/teaser.mp4" type="video/mp4" />
+          </video>
+          <p class="figure-caption" style="margin-bottom: 2rem;">
+            EviSplat masks for text queries on the four LERF-OVS scenes, rendered from the 3D Gaussians along each capture trajectory.
+            Queries were selected for display; the masks are the outputs of the evaluated model without per-query tuning.
+          </p>
           <img src="./images/motivation.png" class="interpolation-image"
             alt="Pre-query consolidation versus evidence preservation in EviSplat." />
           <p class="figure-caption">
@@ -393,6 +438,51 @@
       </div>
     </div>
   </section>
+
+  <!-- Interactive explorer -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-nine-tenths">
+          <h2 class="title is-3">Interactive: Query-Guided Evidence</h2>
+        </div>
+      </div>
+      <div class="columns is-centered">
+        <div class="column is-nine-tenths">
+          <div class="content has-text-justified">
+            <p>
+              Each 3D instance keeps the observations it was built from: one masked crop per view and granularity.
+              Pick a query to see how relevant each observation is to it. EviSplat scores the instance with its most relevant
+              observations (highlighted), so different queries can rely on different views of the same instance. For comparison,
+              the grey bar scores the same instance after its observations are averaged into one feature before the query is known.
+              Pin an instance and switch queries to see the ranking change.
+            </p>
+          </div>
+          <div id="evx">
+            <div class="evx-row"><span class="evx-row-label">Scene</span><div class="evx-chips" id="evx-scenes"></div></div>
+            <div class="evx-row"><span class="evx-row-label">Granularity</span><div class="evx-chips" id="evx-levels"></div></div>
+            <div class="evx-row"><span class="evx-row-label">Query</span><div class="evx-chips" id="evx-queries"></div></div>
+            <div class="evx-row" id="evx-examples-wrap"><span class="evx-row-label">Shared</span><div class="evx-chips" id="evx-examples"></div></div>
+            <div class="evx-panel">
+              <div class="evx-head">
+                <div><span class="evx-inst" id="evx-inst"></span><span class="evx-inst-note" id="evx-inst-note"></span></div>
+                <button class="evx-chip" id="evx-pin">Pin this instance</button>
+              </div>
+              <div id="evx-bars"></div>
+              <div class="evx-gallery" id="evx-gallery"></div>
+              <p class="evx-legend">
+                Numbers are observation relevance to the query, in [0, 1]. <b>Highlighted</b> observations form the top 50% used for the instance score.
+                Instances with many observations show an evenly spaced subset across views, while the scores use all observations.
+                &ldquo;Shared&rdquo; lists instances that rank first for several queries.
+                This shows the instance-level term only; the final score of each Gaussian also adds Gaussian-local evidence weighted by observation reliability.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script src="./explorer/explorer.js" defer></script>
 
   <!-- Performance -->
   <section class="section">
